@@ -1,0 +1,70 @@
+{
+  "app_name": "ScholarFlow",
+  "description": "AI Research Assistant — orchestrates paper discovery, analysis, synthesis, citation organization, and delivery via Gmail and Teams",
+  "agents": {
+    "paper_discovery_agent": {
+      "agent_id": "6999ce7df7ce79af9b52a609",
+      "name": "Paper Discovery Agent",
+      "type": "sub_agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "tools": ["ARXIV_SEARCH_PAPERS", "ARXIV_GET_PAPER_METADATA"],
+      "managed_by": "6999cea7b6d5f732116819d4"
+    },
+    "analysis_agent": {
+      "agent_id": "6999ce6b80d993c990b4d315",
+      "name": "Analysis & Synthesis Agent",
+      "type": "sub_agent",
+      "model": "claude-sonnet-4-5",
+      "provider": "anthropic",
+      "tools": [],
+      "managed_by": "6999cea7b6d5f732116819d4"
+    },
+    "citation_agent": {
+      "agent_id": "6999ce6b5c18d73bd81b8c17",
+      "name": "Citation Organizer Agent",
+      "type": "sub_agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "tools": [],
+      "managed_by": "6999cea7b6d5f732116819d4"
+    },
+    "manager_agent": {
+      "agent_id": "6999cea7b6d5f732116819d4",
+      "name": "Research Coordinator",
+      "type": "manager",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "tools": [],
+      "managed_agents": [
+        "6999ce7df7ce79af9b52a609",
+        "6999ce6b80d993c990b4d315",
+        "6999ce6b5c18d73bd81b8c17"
+      ]
+    },
+    "gmail_agent": {
+      "agent_id": "6999cea7f7ce79af9b52a60b",
+      "name": "Gmail Delivery Agent",
+      "type": "independent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "tools": ["GMAIL_SEND_EMAIL"]
+    },
+    "teams_agent": {
+      "agent_id": "6999cea85c18d73bd81b8c1d",
+      "name": "Teams Delivery Agent",
+      "type": "independent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "tools": ["MSTEAMS_SEND_CHANNEL_MESSAGE", "MSTEAMS_LIST_CHANNELS", "MSTEAMS_LIST_TEAMS"]
+    }
+  },
+  "agent_ids": [
+    "6999ce7df7ce79af9b52a609",
+    "6999ce6b80d993c990b4d315",
+    "6999ce6b5c18d73bd81b8c17",
+    "6999cea7b6d5f732116819d4",
+    "6999cea7f7ce79af9b52a60b",
+    "6999cea85c18d73bd81b8c1d"
+  ]
+}

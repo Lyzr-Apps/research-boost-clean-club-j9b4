@@ -1,0 +1,78 @@
+{
+  "agent_name": "Research Coordinator",
+  "agent_id": "6999cea7b6d5f732116819d4",
+  "description": "Orchestrates the full research pipeline \u2014 routes queries to sub-agents, aggregates paper summaries, insights, comparative analysis, and citations into a unified structured output",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "research_summary": "string",
+    "papers": [
+      {
+        "title": "string",
+        "authors": "string",
+        "abstract_summary": "string",
+        "relevance_score": "number",
+        "arxiv_url": "string"
+      }
+    ],
+    "key_insights": [
+      {
+        "insight": "string",
+        "theme": "string",
+        "confidence": "string",
+        "source_papers": "string"
+      }
+    ],
+    "comparative_analysis": {
+      "agreements": "string",
+      "disagreements": "string",
+      "gaps": "string"
+    },
+    "literature_review": "string",
+    "citations": [
+      {
+        "full_citation": "string",
+        "in_text_citation": "string",
+        "paper_title": "string"
+      }
+    ],
+    "research_answer": "string",
+    "total_papers_found": "number"
+  },
+  "example_response": {
+    "research_summary": "sample string",
+    "papers": [
+      {
+        "title": "sample string",
+        "authors": "sample string",
+        "abstract_summary": "sample string",
+        "relevance_score": 0,
+        "arxiv_url": "sample string"
+      }
+    ],
+    "key_insights": [
+      {
+        "insight": "sample string",
+        "theme": "sample string",
+        "confidence": "sample string",
+        "source_papers": "sample string"
+      }
+    ],
+    "comparative_analysis": {
+      "agreements": "sample string",
+      "disagreements": "sample string",
+      "gaps": "sample string"
+    },
+    "literature_review": "sample string",
+    "citations": [
+      {
+        "full_citation": "sample string",
+        "in_text_citation": "sample string",
+        "paper_title": "sample string"
+      }
+    ],
+    "research_answer": "sample string",
+    "total_papers_found": 0
+  }
+}

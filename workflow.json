@@ -1,0 +1,114 @@
+{
+  "app_name": "ScholarFlow",
+  "description": "AI Research Assistant — orchestrates paper discovery, analysis, synthesis, citation organization, and delivery via Gmail and Teams",
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Research Query",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "manager_agent",
+        "type": "Agent",
+        "label": "Research Coordinator",
+        "nodeCategory": "agent",
+        "agent_id": "6999cea7b6d5f732116819d4",
+        "config": {
+          "model": "gpt-4.1",
+          "provider": "openai",
+          "temperature": 0.3,
+          "role": "manager",
+          "managed_agents": [
+            "6999ce7df7ce79af9b52a609",
+            "6999ce6b80d993c990b4d315",
+            "6999ce6b5c18d73bd81b8c17"
+          ]
+        }
+      },
+      {
+        "id": "paper_discovery_agent",
+        "type": "Agent",
+        "label": "Paper Discovery Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6999ce7df7ce79af9b52a609",
+        "config": {
+          "model": "gpt-4.1",
+          "provider": "openai",
+          "temperature": 0.2,
+          "tools": ["ARXIV_SEARCH_PAPERS", "ARXIV_GET_PAPER_METADATA"]
+        }
+      },
+      {
+        "id": "analysis_agent",
+        "type": "Agent",
+        "label": "Analysis & Synthesis Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6999ce6b80d993c990b4d315",
+        "config": {
+          "model": "claude-sonnet-4-5",
+          "provider": "anthropic",
+          "temperature": 0.4
+        }
+      },
+      {
+        "id": "citation_agent",
+        "type": "Agent",
+        "label": "Citation Organizer Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6999ce6b5c18d73bd81b8c17",
+        "config": {
+          "model": "gpt-4.1",
+          "provider": "openai",
+          "temperature": 0.2
+        }
+      },
+      {
+        "id": "gmail_agent",
+        "type": "Agent",
+        "label": "Gmail Delivery Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6999cea7f7ce79af9b52a60b",
+        "config": {
+          "model": "gpt-4.1",
+          "provider": "openai",
+          "temperature": 0.2,
+          "tools": ["GMAIL_SEND_EMAIL"]
+        }
+      },
+      {
+        "id": "teams_agent",
+        "type": "Agent",
+        "label": "Teams Delivery Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6999cea85c18d73bd81b8c1d",
+        "config": {
+          "model": "gpt-4.1",
+          "provider": "openai",
+          "temperature": 0.2,
+          "tools": ["MSTEAMS_SEND_CHANNEL_MESSAGE", "MSTEAMS_LIST_CHANNELS", "MSTEAMS_LIST_TEAMS"]
+        }
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Research Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {"source": "input_node", "target": "manager_agent"},
+      {"source": "manager_agent", "target": "paper_discovery_agent"},
+      {"source": "manager_agent", "target": "analysis_agent"},
+      {"source": "manager_agent", "target": "citation_agent"},
+      {"source": "manager_agent", "target": "gmail_agent"},
+      {"source": "manager_agent", "target": "teams_agent"},
+      {"source": "gmail_agent", "target": "output_node"},
+      {"source": "teams_agent", "target": "output_node"},
+      {"source": "paper_discovery_agent", "target": "output_node"},
+      {"source": "analysis_agent", "target": "output_node"},
+      {"source": "citation_agent", "target": "output_node"}
+    ]
+  }
+}

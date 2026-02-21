@@ -1,0 +1,20 @@
+{
+  "agent_name": "Teams Delivery Agent",
+  "agent_id": "6999cea85c18d73bd81b8c1d",
+  "description": "Formats and posts the research output as a structured message to the specified Microsoft Teams channel",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "status": "string",
+    "team_name": "string",
+    "channel_name": "string",
+    "message": "string"
+  },
+  "example_response": {
+    "status": "sample string",
+    "team_name": "sample string",
+    "channel_name": "sample string",
+    "message": "sample string"
+  }
+}
